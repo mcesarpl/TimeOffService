@@ -1,0 +1,52 @@
+version: "3.8"
+
+# Demo-only RS256 key pair (packages/time-off-service/private_key.pem and
+# public_key.pem, base64-encoded) shared by time-off-service (verifies) and
+# examplehr-mock (signs) — see TRD.md section 8. Not a real secret; safe to
+# keep inline for local/demo use.
+x-jwt-keys: &jwt-keys
+  JWT_PRIVATE_KEY: "LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JSUV2Z0lCQURBTkJna3Foa2lHOXcwQkFRRUZBQVNDQktnd2dnU2tBZ0VBQW9JQkFRQzhSVWw2TWNaZHkxZVYKeW5QSnI4YUc0SC9rcG1QUXRCMThVQ21RUzIxR2c5L0xrZ3ZJUFNoNEcvQ0NmZHdWMmZRVEFwc0tmVDBXVG4vMQpQUStiR0V5SGJnTzQ5a1E0NThQQ1pPRXJOVFpuK01jUjZ3ZjlNOFErNE5oQ1ZOUVB2WUpDb1hEVWRVNXl6aUEwClBTRUhNTkIwUkhNeHpVeE82WGJJZ2tRcFprSGVtV0RuUXY3YmdaRnh5TjJua2pkc1lodUl2blh2OTVPWWRac24KcE9xWTYwaHJreDZjVisyRk5MZWVJR3lJc3R4Vi9Ba0V4bmxDL3pROVkxTWwvSitZNFVQVTA1VUtuQTZoMENhMwppdnFWVWw0b3JweUhvOXc5Um1jcFNJaHhoK3FuZkdkYlE5a3JiVEcwSDJrVVMwaHhFTVNJTzZnQnRLT1Z0aG5nCmJiRkd6WUhOQWdNQkFBRUNnZ0VBQmFldEg5TDc2dGhQUHF3UWswZkkxa2RMQUNLeFQ5VUJKN2srcmx0ZG9tY1cKbzBZMVBXUDg0Ykt4SkRKRW1KRnQzOTVOcXVCOUk3emk0Z3BkL0NJY05sc3JHSFNwTXU1Zk5ta1NURnB5VW1ncQpEcE01TDdWTTJUaW10a05YQlV3RGJCM3VSaXRwMmsvdnJySUJXblp3WkhXajRpU1EvTFBOZ2hOTG1kUzgrTU1rCmJhMXpSNUUrOFJQWFd6UmM0NElXWnorNmJjY0tON0V1a0dETy9wTTQxUVNUbWpGUTQxcSt1UmNUMHdlSFlJOVEKalhZdVAxMnhWYjZ0MU9xQjVkVlZhSHBFdVo4NVpMaVV6blBmL0tUazhPUjF4dGNnUjkwdlE5U2ZJaDBLNjhPUQpwL0xjam1BdjkwQUFWVVRXdWVoT21BZFZpMTd2U01LUkd3WkFnMkhRSVFLQmdRRG5PNHhtYUpMeHRYZjBCelM1CjNOMjk5ckE2dTNBNTlZNXIvVWVHTnNtSmFyZEswZEJHRGtLaWN1SFViUUJic2xzNzRqdjZDZVRTbzZBSVMwVHQKMjN1NDdsTEd0Nk1HMnpESDhyN1FxSjN6YjlZS1FoVlAvRG9acXhGckxidE1JNHdHK2ZMSmMxbHN3QlRzY2JyNwpwVmdVdkNrTEpXUVhmT3ZQV0E1dS9VWWdIUUtCZ1FEUWI3WTJBQWY3Y1U1elJzeG8xYTVoOHN0ZEJGbVM1SFhnCi82a1l4b0E4L1NvSkpCUXBLbVVaclZHWG81M202UjB0aDUrSm52QkkxYVgwNFU1UWZBUnVIb2Z1cDhWVmpVWkkKbDFKeVMwUHFBSVB6OXNLZHo5aDJNamVDV01kNlVuVVo1R2NyUWlna2UxeEd3b2gvYXVWc1VzL2pjejBGRk5mVgphWkcyZDhpWmNRS0JnRVVGSjFGaUlZcDRha2V5NXZBYmx5eWV0OWV3SHoyTnFHZGZnTHYxR284a0JYWVZ6cDg2Cm5uVXk2V21vNTVSM1ZuZzNmVU9UTkhRVFZ5OWltRDZQWnd5NlJvYitSWEZFZC9rVzRoSVNZcU5KWEpCUFRXRkUKbm1zTy92SUpBb0Vsa3lSNTh4aGlqK3pBSVA2NnE5OTFhU2MzU3VFQzFpK1VvQ2FSMkMwVStKdVpBb0dCQUpLcApxRXFDNXhyejlVR0QxWjBHamZkNXdjS25wdWVIUGJLZDhqdnVvSmxKZ2VTQXNIYnV6OGlyZmJmM2RzbmR5WndaCnpCWW44ZWN0L2VJN0RzSHZJYWJpY0w5cTZaMXpGTHRMVHNZQlU3NDVzcDlkU0QrRzJrY0F1ckpMQ2NGMmQ5TksKTlpYb3JScE9ldldIT0VoL3pRTFZtbFh1NWtiSERiK3EwczdUcGlEaEFvR0JBSmtIN3ByU2E5cFo0dnRRNy9GLwpSMENPbFVqS3ROYi84eTIvZU9pWGxWL2FTUy9aVHhVdThJaEd3UGJTZDlNdWVYK3UwQk93ejBKeTAwRSsvWUJSCklvajBtejJnM3Q2cU9tQlNGakpPKzMzRi91dkRRaXRidEZ2dFVBaTBlNHJWYmxUK3Y1Zm1oS3JkcVY5ZDRLZmYKWUErSUpyZXpISnRKeklYMGZBS0FIQit6Ci0tLS0tRU5EIFBSSVZBVEUgS0VZLS0tLS0K"
+  JWT_PUBLIC_KEY: "LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF2RVZKZWpIR1hjdFhsY3B6eWEvRwpodUIvNUtaajBMUWRmRkFwa0V0dFJvUGZ5NUlMeUQwb2VCdndnbjNjRmRuMEV3S2JDbjA5Rms1LzlUMFBteGhNCmgyNER1UFpFT09mRHdtVGhLelUyWi9qSEVlc0gvVFBFUHVEWVFsVFVENzJDUXFGdzFIVk9jczRnTkQwaEJ6RFEKZEVSek1jMU1UdWwyeUlKRUtXWkIzcGxnNTBMKzI0R1JjY2pkcDVJM2JHSWJpTDUxNy9lVG1IV2JKNlRxbU90SQphNU1lbkZmdGhUUzNuaUJzaUxMY1Zmd0pCTVo1UXY4MFBXTlRKZnlmbU9GRDFOT1ZDcHdPb2RBbXQ0cjZsVkplCktLNmNoNlBjUFVabktVaUljWWZxcDN4blcwUFpLMjB4dEI5cEZFdEljUkRFaUR1b0FiU2psYllaNEcyeFJzMkIKelFJREFRQUIKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg=="
+
+services:
+  hcm-mock:
+    container_name: hcm-mock
+    build:
+      context: .
+      dockerfile: packages/hcm-mock/Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: "3001"
+
+  examplehr-mock:
+    container_name: examplehr-mock
+    build:
+      context: .
+      dockerfile: packages/examplehr-mock/Dockerfile
+    ports:
+      - "3002:3002"
+    environment:
+      <<: *jwt-keys
+      PORT: "3002"
+
+  time-off-service:
+    container_name: time-off-service
+    build:
+      context: .
+      dockerfile: packages/time-off-service/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      <<: *jwt-keys
+      DATABASE_URL: "file:/data/time-off-service.db"
+      HCM_MOCK_URL: "http://hcm-mock:3001"
+      PORT: "3000"
+    volumes:
+      - time-off-service-data:/data
+    depends_on:
+      - hcm-mock
+      - examplehr-mock
+
+volumes:
+  time-off-service-data:

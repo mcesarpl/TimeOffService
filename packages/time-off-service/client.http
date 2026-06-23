@@ -1,0 +1,124 @@
+@baseUrl = http://localhost:3333
+@authToken = {{authenticate.response.body.access_token}}
+
+# @name create_account
+POST {{baseUrl}}/accounts
+Content-Type: application/json
+
+{
+  "name": "Mateus Landim",
+  "email": "mateus@teste2.com",
+  "password": "12345"
+}
+
+###
+
+# @name authenticate
+POST {{baseUrl}}/sessions
+Content-Type: application/json
+
+{
+  "email": "mateus@teste.com",
+  "password": "12345"
+}
+
+###
+
+# @name create_chat
+POST {{baseUrl}}/chats
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "title": "New Chat Test Rag 4",
+  "content": "Rag Test"
+}
+
+###
+
+# @name fetch_recent_chats
+GET {{baseUrl}}/chats
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name fetch_messages_chats
+GET {{baseUrl}}/chats/messages?chatId=f31a3a79-6611-465b-b223-2e97596efb13&page=1
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name fetch_documents
+GET {{baseUrl}}/documents?page=1
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name create_message_on_chat
+POST {{baseUrl}}/chats/messages
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "chatId": "db3335ac-358e-4b6c-9ced-76871bcd0434",
+  "content": "New message content",
+  "chatContext": []
+}
+
+###
+
+# @name delete_chat
+POST {{baseUrl}}/chats/delete
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "chatId": "efa7f5a2-5b5e-4fd2-b868-7d8aabed4fc5"
+}
+
+###
+
+# @name chat_with_bot
+POST {{baseUrl}}/chats/models
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "model": "qwen3.5:9b",
+  "message": {
+    "content": "What do you know about Fifa world Cup ?",
+    "userId": "72b42af7-ffd7-4a6b-8ad8-e7898ef57aa1",
+    "chatId": "15a7723e-4beb-4904-bb05-13a1e6d8233b"
+  },
+  "prompt": "You are a expertise model on FootBall, very short and direct answers",
+  "chatContext": []
+}
+
+###
+
+# @name chat_with_bot_rag
+POST {{baseUrl}}/chats/models/rag
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "model": "qwen3.5:9b",
+  "message": {
+    "content": "Lista pra mim quais empresas elel trabalhou e qual foi o ultimo periodo de trabalho dele.",
+    "userId": "72b42af7-ffd7-4a6b-8ad8-e7898ef57aa1",
+    "chatId": "15a7723e-4beb-4904-bb05-13a1e6d8233b"
+  },
+  "prompt": "Você deve responder usando apenas as informações presentes no contexto abaixo. Se a resposta não estiver no contexto, diga que não encontrou a informação nos documentos.",
+  "chatContext": [
+    {
+      "content": "Quais experiencias o Mateus tem? Ele tem alguma experience com IA?",
+      "userId": "72b42af7-ffd7-4a6b-8ad8-e7898ef57aa1",
+      "chatId": "15a7723e-4beb-4904-bb05-13a1e6d8233b"
+    },
+    {
+      "content": "Com base nas informações fornecidas, as seguintes experiências profissionais de Mateus Landim estão listadas:\n\n*   **Zuhlke (Cliente: Coop UK)** – *Senior Backend Engineer* (2024 a Dez 2025): Trabalhou na melhoria da escalabilidade e confiabilidade para processamento de alto volume de eventos, redução do tempo de processamento em arquiteturas serverless no Azure e desenvolvimento de soluções nativas em nuvem.\n*   **Cognizant (Cliente: Telefônica)** – *Backend Engineer* (2023 a 2024): Liderou o desenvolvimento de uma plataforma orientada por IA para gerar insights para mais de 300.000 empresas mensais utilizando LLMs e Elasticsearch, além do design da arquitetura combinando web scraping e busca em texto completo.\n*   **LSBD (Cliente: Lenovo)** – *Backend Developer Intern* (2018 a 2019): Desenvolveu APIs REST para gerenciar modelos de aprendizado de máquina, integrou modelos baseados em Python (TensorFlow) no back-end para classificação de texto em tempo real e projetou arquiteturas backend para orquestrar pipelines de processamento de ML.\n\n**Sim, ele possui experiência com IA.**\nAs evidências do contexto incluem:\n1.  **No resumo:** Menciona desenvolvimento de aplicações orientadas por AI e uso de LLMs para processamento de dados e otimização de busca.\n2.  **Experiência na Cognizant (Telefônica):** Desenvolveu uma plataforma \"AI-driven\" utilizando Large Language Models (LLMs).\n3.  **Experiência na LSBD (Lenovo):** Trabalhou diretamente com modelos de *Machine Learning* (TensorFlow, Python) para inferência e treinamento/re-treinamento.",
+      "modelId": "83d6219d-fdd5-4291-926c-bcb3340beee9",
+      "chatId": "15a7723e-4beb-4904-bb05-13a1e6d8233b"
+    }
+  ]
+}

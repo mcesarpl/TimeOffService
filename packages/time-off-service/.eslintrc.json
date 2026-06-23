@@ -1,0 +1,8 @@
+{
+  "extends": ["@rocketseat/eslint-config/node"],
+  "ignorePatterns": ["dist", "node_modules"],
+  "rules": {
+    "no-useless-constructor": "off",
+    "@typescript-eslint/no-useless-constructor": "error"
+  }
+}

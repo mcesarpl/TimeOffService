@@ -1,0 +1,8 @@
+{
+  "name": "time-off-monorepo",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "test:system": "docker compose up -d --build && node scripts/system-test.mjs; code=$?; docker compose down -v; exit $code"
+  }
+}
